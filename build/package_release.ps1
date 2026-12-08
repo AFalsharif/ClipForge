@@ -72,7 +72,7 @@ print(f"Archive ready: {out_zip}", flush=True)
 print(f"Final size: {size_bytes} bytes ({size_mb:.2f} MB / {size_gb:.2f} GB)", flush=True)
 '@
 
-& $VenvPython -c $PyScript $SourceDir $OutZip
+$PyScript | & $VenvPython - $SourceDir $OutZip
 if ($LASTEXITCODE -ne 0) {
     throw "Python zip packaging failed with exit code $LASTEXITCODE."
 }
