@@ -1,0 +1,12 @@
+PySide6>=6.8
+faster-whisper>=1.1.0
+nvidia-cublas-cu12
+nvidia-cudnn-cu12
+numpy>=2.0
+scipy>=1.14
+huggingface-hub>=0.26
+rapidocr>=2.0
+opencv-python-headless>=4.10
+Pillow>=11.0
+pytest>=8.0
+pyinstaller>=6.10

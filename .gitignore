@@ -1,0 +1,19 @@
+/.venv/
+/bin/
+/models/
+/cache/
+/dist/
+/build/clipforge/
+/build/ClipForge/
+/build/pyinstaller_work/
+/tests/test vids/
+*.mp4
+*.mkv
+*.mov
+*.avi
+*.webm
+*.gguf
+__pycache__/
+*.pyc
+/settings.json
+.pytest_cache/
