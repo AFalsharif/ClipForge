@@ -23,8 +23,9 @@ Everything runs 100% locally on your PC: no cloud uploads, no accounts, and no g
 
 ### Option 1: Portable Windows App (Zero-Install)
 
-1. Open the portable folder: `dist\ClipForge\`
-2. Double-click **`ClipForge.exe`**.
+1. Download **`ClipForge-v2.0.0-Windows-Portable.zip`** from **[GitHub Releases](https://github.com/AFalsharif/ClipForge/releases/latest)**.  
+   *(Prebuilt binaries are published in GitHub Releases rather than Git commits due to GitHub's 100 MB file size limit; developers can also build `dist\ClipForge\` locally via `.\build\build_portable.ps1`.)*
+2. **Extract All** (`ClipForge\`) anywhere on your Windows PC and double-click **`ClipForge.exe`**.
 3. Click **Import** (`Ctrl+O`) or drag-and-drop your gaming clips (`.mp4`, `.mkv`, `.mov`, `.webm`, etc.).
 4. Click **Analyze All** to detect highlight moments and transcribe voice reactions.
 5. Review clips with keyboard shortcuts, adjust In/Out trim points if needed, and click **Export** (`Ctrl+E`).
@@ -34,14 +35,18 @@ Everything runs 100% locally on your PC: no cloud uploads, no accounts, and no g
 ### Option 2: Run from Source (Development `.venv`)
 
 ```powershell
-# 1. Ensure bundled FFmpeg and llama.cpp binaries exist in .\bin\
+# 1. Create virtual environment and install dependencies
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+
+# 2. Fetch bundled FFmpeg and llama.cpp binaries into .\bin\
 .\build\fetch_ffmpeg.ps1
 .\build\fetch_llama.ps1
 
-# 2. Launch ClipForge from the virtual environment
+# 3. Launch ClipForge from the virtual environment
 .\.venv\Scripts\python.exe -m app.main
 
-# 3. Run the test suite
+# 4. Run the test suite
 .\.venv\Scripts\pytest.exe -v tests/
 ```
 
@@ -102,6 +107,12 @@ This script:
 1. Ensures `bin\ffmpeg.exe`, `bin\ffprobe.exe`, and `bin\llama\llama-server.exe` are present (running `build\fetch_ffmpeg.ps1` and `build\fetch_llama.ps1` if missing).
 2. Builds the windowed `--onedir` bundle via `build\clipforge.spec` (bundling `faster-whisper` Silero VAD assets, `ctranslate2`, `onnxruntime`, `rapidocr`, `cv2`, `PIL`, NVIDIA `cublas`/`cudnn` DLLs, and `PySide6` QtMultimedia plugins).
 3. Copies `ffmpeg.exe`, `ffprobe.exe`, and `bin\llama\*` into `dist\ClipForge\bin\` and initializes `dist\ClipForge\models\` and `dist\ClipForge\cache\`.
+
+To package `dist\ClipForge\` into a clean distributable `.zip` for GitHub Releases (excluding `settings.json`, `cache/`, and `models/`):
+
+```powershell
+.\build\package_release.ps1 -Version v2.0.0
+```
 
 ### Headless Self-Test (Frozen Executable)
 
